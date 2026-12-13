@@ -44,8 +44,8 @@ const photo = computed(() =>
         : page.component === 'auth/Register'
           ? {
                 name: 'customer-phone',
-                alt: 'A smiling woman checking her phone outdoors',
-                position: '50% 20%',
+                alt: 'A smiling woman laughing in warm afternoon light',
+                position: '50% 35%',
             }
           : {
                 name: 'customer-smile',
