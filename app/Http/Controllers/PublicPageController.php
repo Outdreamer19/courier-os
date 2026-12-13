@@ -29,6 +29,7 @@ class PublicPageController extends Controller
      */
     private const CUSTOM_HOME_VIEWS = [
         'today' => 'tenants.today-shipping',
+        'blazebridge' => 'tenants.blazebridge',
     ];
 
     public function home(Request $request): Response|View|SymfonyResponse
