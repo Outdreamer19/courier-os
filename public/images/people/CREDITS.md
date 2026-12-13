@@ -7,5 +7,5 @@ CourierOS customers, so never caption them as testimonials or named clients.
 | File | Photographer | Source |
 | --- | --- | --- |
 | owner-laptop | FOTOGRAFÍA EDITORIAL | https://unsplash.com/photos/8kMbEUF8kIQ |
-| customer-phone | Brian Kungu | https://unsplash.com/photos/4EagO5AW0Is |
+| customer-phone | Dwayne joe | https://unsplash.com/photos/a-smiling-black-woman-with-curly-hair-and-bold-makeup-V0C7AI3PKcg |
 | customer-smile | Troy Wade | https://unsplash.com/photos/dYgyzxlHJ58 |
