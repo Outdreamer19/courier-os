@@ -89,6 +89,21 @@ class AdminOperationsTest extends TestCase
             ->assertOk();
     }
 
+    public function test_admin_edit_customer_page_includes_address_for_prefill(): void
+    {
+        $customer = $this->customer();
+        $customer->customerProfile->update(['jamaica_address' => '12 Test Lane, Kingston, Jamaica']);
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.customers.edit', ['customer' => $customer]))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('admin/customers/Edit')
+                ->where('customer.jamaica_address', '12 Test Lane, Kingston, Jamaica')
+                ->where('customer.date_of_birth', $customer->customerProfile->date_of_birth->toDateString())
+            );
+    }
+
     public function test_admin_can_create_a_customer(): void
     {
         Notification::fake();
