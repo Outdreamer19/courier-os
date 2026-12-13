@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\BelongsToTenant;
+use App\Notifications\ResetPasswordLink;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -93,6 +94,22 @@ class User extends Authenticatable implements PasskeyUser
     public function isCustomer(): bool
     {
         return $this->role === self::ROLE_CUSTOMER;
+    }
+
+    /**
+     * Reset tokens are keyed by this value, not the bare email, so one address
+     * can hold a pending reset on each courier without the two overwriting
+     * each other. The reset link still carries the real email (see
+     * ResetPasswordLink), because the reset form looks the user up by it.
+     */
+    public function getEmailForPasswordReset()
+    {
+        return hash('sha256', ($this->tenant_id ?? 'platform').'|'.$this->email);
+    }
+
+    public function sendPasswordResetNotification($token)
+    {
+        $this->notify(new ResetPasswordLink($token));
     }
 
     public function isSuspended(): bool

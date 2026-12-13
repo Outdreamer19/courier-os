@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Central\PlatformAdmin;
 use App\Http\Controllers\Controller;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Rules\NotAPlatformAccountEmail;
 use App\Services\Platform\PlatformStatsService;
 use App\Support\Tenancy\TenantManager;
 use Illuminate\Http\RedirectResponse;
@@ -88,12 +89,11 @@ class TenantController extends Controller
             'currency' => ['required', Rule::in(['USD', 'JMD'])],
             'customer_reference_prefix' => ['required', 'string', 'min:2', 'max:8', 'alpha'],
             'owner_name' => ['required', 'string', 'max:255'],
-            'owner_email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')],
+            'owner_email' => ['required', 'string', 'email', 'max:255', new NotAPlatformAccountEmail],
             'trial_days' => ['nullable', 'integer', 'min:1', 'max:365'],
         ], [
             'subdomain.not_in' => 'That subdomain is reserved. Please choose another.',
             'subdomain.unique' => 'That subdomain is already taken.',
-            'owner_email.unique' => 'That email is already in use on another account.',
         ]);
 
         // Long, random, never shown again after this request — the same

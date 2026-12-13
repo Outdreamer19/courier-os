@@ -7,9 +7,9 @@ use App\Models\User;
 use App\Support\Tenancy\TenantManager;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
-use Illuminate\Support\Facades\Validator;
 
 /**
  * Creates (or repoints) a staff account inside a tenant.
@@ -83,19 +83,19 @@ class ProvisionTenantUser extends Command
             return self::FAILURE;
         }
 
-        // An email address must be unique platform-wide, so refuse to hijack
-        // an account that already belongs to a different tenant.
-        $existingElsewhere = User::query()
+        // Emails are unique per courier, so this address may already run
+        // another courier. A platform account (no tenant) is the one account a
+        // courier user must not share an address with, so central sign-in
+        // stays unambiguous.
+        $platformAccount = User::query()
             ->withoutGlobalScope('tenant')
             ->where('email', $email)
-            ->where(fn ($query) => $query
-                ->where('tenant_id', '!=', $tenant->id)
-                ->orWhereNull('tenant_id'))
+            ->whereNull('tenant_id')
             ->first();
 
-        if ($existingElsewhere) {
+        if ($platformAccount) {
             $this->components->error(
-                "[{$email}] already belongs to another account on this platform. Use a different address."
+                "[{$email}] belongs to a platform account. Use a different address for this courier."
             );
 
             return self::FAILURE;
