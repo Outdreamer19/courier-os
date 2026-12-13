@@ -18,7 +18,7 @@ const { isMobile, state, toggleSidebar } = useSidebar()
     data-slot="sidebar-trigger"
     variant="ghost"
     size="icon"
-    :class="cn('h-7 w-7', props.class)"
+    :class="cn('max-md:h-9 max-md:w-9 max-md:border max-md:border-sidebar-border max-md:bg-sidebar-accent/50 md:h-7 md:w-7', props.class)"
     @click="toggleSidebar"
   >
     <PanelLeftOpen v-if="isMobile || state === 'collapsed'" />
