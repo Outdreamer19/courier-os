@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Form, Head, Link } from '@inertiajs/vue3';
+import { ref } from 'vue';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -17,7 +18,7 @@ defineOptions({
     },
 });
 
-defineProps<{
+const props = defineProps<{
     customer: {
         id: number;
         name: string;
@@ -32,6 +33,8 @@ defineProps<{
         customer_reference: string;
     };
 }>();
+
+const jamaicaAddress = ref(props.customer.jamaica_address ?? '');
 </script>
 
 <template>
@@ -99,10 +102,10 @@ defineProps<{
                 <textarea
                     id="jamaica_address"
                     name="jamaica_address"
+                    v-model="jamaicaAddress"
                     rows="3"
                     required
                     class="flex min-h-[80px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs"
-                    :default-value="customer.jamaica_address ?? ''"
                 />
                 <InputError :message="errors.jamaica_address" />
             </div>
