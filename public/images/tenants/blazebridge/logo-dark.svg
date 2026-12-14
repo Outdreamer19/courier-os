@@ -1,0 +1,16 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400">
+
+<g opacity="0.9"><circle cx="645" cy="30" r="26" fill="#FFF3C4"/><g stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"><line x1="645" y1="-8" x2="645" y2="-2"/><line x1="600" y1="30" x2="610" y2="30"/><line x1="680" y1="30" x2="690" y2="30"/><line x1="613" y1="0" x2="620" y2="6"/><line x1="677" y1="0" x2="670" y2="6"/></g></g>
+<g fill="none" stroke="#2A2F7C" stroke-linecap="round" stroke-linejoin="round">
+<g stroke-width="9"><line x1="470" y1="20" x2="470" y2="218"/><line x1="500" y1="20" x2="500" y2="215"/><line x1="790" y1="48" x2="790" y2="188"/><line x1="812" y1="48" x2="812" y2="186"/></g>
+<g stroke-width="5"><line x1="466" y1="22" x2="504" y2="22"/><line x1="470" y1="70" x2="500" y2="110"/><line x1="500" y1="70" x2="470" y2="110"/><line x1="470" y1="150" x2="500" y2="190"/><line x1="500" y1="150" x2="470" y2="190"/><line x1="786" y1="50" x2="816" y2="50"/><line x1="790" y1="95" x2="812" y2="95"/><line x1="790" y1="140" x2="812" y2="140"/></g>
+<g stroke-width="5"><path d="M300 185 Q 400 120 485 28"/><path d="M485 28 Q 640 190 801 55"/><path d="M801 55 L 900 140"/></g>
+<g stroke-width="8"><line x1="285" y1="192.5" x2="915" y2="140"/></g>
+<g stroke-width="4"><line x1="300" y1="205" x2="900" y2="155"/></g>
+<g stroke-width="3"><line x1='330' y1='165.4' x2='330' y2='187.5'/><line x1='365' y1='140.6' x2='365' y2='184.6'/><line x1='400' y1='112' x2='400' y2='181.7'/><line x1='435' y1='79.4' x2='435' y2='178.8'/><line x1='516.1' y1='57.4' x2='516.1' y2='172'/><line x1='547.2' y1='80.9' x2='547.2' y2='169.4'/><line x1='578.5' y1='98.5' x2='578.5' y2='166.8'/><line x1='610' y1='110.1' x2='610' y2='164.2'/><line x1='641.5' y1='115.8' x2='641.5' y2='161.5'/><line x1='673.2' y1='115.5' x2='673.2' y2='158.9'/><line x1='704.9' y1='109.3' x2='704.9' y2='156.3'/><line x1='736.8' y1='97.1' x2='736.8' y2='153.6'/><line x1='768.9' y1='79' x2='768.9' y2='150.9'/><line x1='835' y1='84.2' x2='835' y2='145.4'/><line x1='868' y1='112.5' x2='868' y2='142.7'/></g>
+</g>
+<text x="60" y="300" font-family="'Arial Black','Arial',sans-serif" font-weight="900" font-size="104" fill="#FFFFFF" textLength="390" lengthAdjust="spacingAndGlyphs">BLAZE</text>
+<text x="458" y="300" font-family="'Arial Black','Arial',sans-serif" font-weight="900" font-size="104" fill="#2A2F7C" textLength="482" lengthAdjust="spacingAndGlyphs">BRIDGE</text>
+<path d="M300 314 L 940 314 L 940 354 L 600 354 Q 450 336 300 314 Z" fill="#2A2F7C"/>
+<text x="775" y="343" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="25" letter-spacing="7" fill="#FFFFFF">COMPANY LIMITED</text>
+</svg>

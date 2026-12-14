@@ -48,7 +48,9 @@ img{display:block;max-width:100%}
 /* ---------- Floating pill nav (always light: the hero is light too) ---------- */
 .nav{position:fixed;top:18px;left:0;right:0;z-index:70;display:flex;justify-content:center;pointer-events:none}
 .nav-inner{pointer-events:auto;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 22px;width:min(1040px,92%);justify-content:space-between;box-shadow:0 10px 30px -18px rgba(11,35,88,.25)}
-.brand{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;color:var(--sea-deep);font-size:1.05rem;white-space:nowrap}
+.brand{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;color:var(--sea-deep);font-size:1.05rem;white-space:nowrap;display:inline-flex;align-items:center}
+.brand img{display:block;height:34px;width:auto}
+footer .logo{display:block;height:40px;width:auto;margin-bottom:18px}
 .nav-links{display:flex;gap:4px;align-items:center}
 .nav-links a{color:var(--ink);font-weight:500;font-size:.92rem;padding:10px 16px;border-radius:999px;transition:background .3s var(--ease),color .3s}
 .nav-links a:hover{background:var(--paper)}
@@ -217,7 +219,7 @@ footer small{display:block;margin-top:24px;opacity:.6}
 
 <nav class="nav" id="nav">
   <div class="nav-inner">
-    <a href="/" class="brand">Blazebridge Shipping</a>
+    <a href="/" class="brand"><img src="{{ asset('images/tenants/blazebridge/logo-light.svg') }}" alt="Blazebridge Shipping" height="34"></a>
     <div class="nav-links">
       <a href="#how">How it works</a>
       <a href="#shop">What you can shop</a>
@@ -386,7 +388,7 @@ footer small{display:block;margin-top:24px;opacity:.6}
   <div class="wrap">
     <div class="grid">
       <div>
-        <h4>Blazebridge Shipping Company Limited</h4>
+        <img class="logo" src="{{ asset('images/tenants/blazebridge/logo-dark.svg') }}" alt="Blazebridge Shipping Company Limited">
         <p>Wakefield, Jamaica<br>WhatsApp: +1 943 234 5877<br>Call: +1 876 774 6034</p>
       </div>
       <div>
