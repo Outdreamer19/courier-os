@@ -27,6 +27,7 @@
   --sun:      #FF7A1A;   /* orange */
   --sun-deep: #E5640A;
   --sun-tint: #FFE7D3;
+  --flag:     #F7C400;   /* brand yellow, from the Blazebridge logo */
   --line:     rgba(11,26,58,.10);
   --ease:     cubic-bezier(.22,.61,.36,1);
   --shadow:   0 30px 60px -28px rgba(11,35,88,.35);
@@ -66,6 +67,7 @@ img{display:block;max-width:100%}
 /* ---------- Hero (light, warm, two column) ---------- */
 .hero{position:relative;padding:160px 0 90px;overflow:hidden;background:
   radial-gradient(900px 500px at 85% 10%,var(--sun-tint),transparent 60%),
+  radial-gradient(500px 320px at 6% 92%,rgba(247,196,0,.16),transparent 70%),
   linear-gradient(180deg,var(--cream) 0%,var(--paper) 100%)}
 .hero-inner{position:relative;width:min(1200px,92%);margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);padding:8px 16px 8px 8px;border-radius:999px;font-size:.88rem;font-weight:600;color:var(--sea-deep);margin-bottom:26px}
@@ -94,14 +96,14 @@ img{display:block;max-width:100%}
 .glass .label{font-size:.78rem;color:var(--ink-soft)}
 .glass strong{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:1.2rem;margin:4px 0 6px;color:var(--ink)}
 .glass .bar{height:6px;border-radius:999px;background:var(--paper);overflow:hidden;margin-top:12px}
-.glass .bar span{display:block;height:100%;width:0;background:var(--sun);animation:fill 3.5s 1s var(--ease) forwards}
+.glass .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--flag));animation:fill 3.5s 1s var(--ease) forwards}
 @keyframes fill{to{width:78%}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 
 /* ---------- Marquee strip ---------- */
 .marquee{background:var(--sea-deep);color:#fff;overflow:hidden;white-space:nowrap;padding:18px 0}
 .marquee-track{display:inline-flex;gap:48px;animation:marq 22s linear infinite;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:1.35rem;letter-spacing:-.01em}
-.marquee-track span::after{content:"✦";margin-left:48px;color:var(--sun);opacity:.85}
+.marquee-track span::after{content:"✦";margin-left:48px;color:var(--flag);opacity:.9}
 @keyframes marq{to{transform:translateX(-50%)}}
 
 /* ---------- Sections ---------- */
@@ -155,7 +157,7 @@ section.block{padding:120px 0}
 .reason p{color:#C5D0EA}
 
 /* ---------- Final CTA ---------- */
-.final{position:relative;border-radius:44px;overflow:hidden;background:linear-gradient(120deg,var(--sun),var(--sun-deep));color:#fff;padding:90px 60px;display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+.final{position:relative;border-radius:44px;overflow:hidden;background:linear-gradient(120deg,var(--sun),var(--sun-deep) 65%,var(--flag) 100%);color:#fff;padding:90px 60px;display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
 .final h2{font-size:clamp(2.2rem,4.6vw,3.8rem);font-weight:800;max-width:14ch}
 .final p{font-size:1.1rem;max-width:40ch;margin-top:14px;opacity:.92}
 .final .cta-row{display:flex;gap:14px;flex-wrap:wrap;position:relative}
@@ -263,7 +265,7 @@ footer small{display:block;margin-top:24px;opacity:.6}
       <div class="frame">
         <picture>
           <source srcset="{{ asset('images/tenants/blazebridge/hero-customer.webp') }}" type="image/webp">
-          <img src="{{ asset('images/tenants/blazebridge/hero-customer.jpg') }}" alt="A smiling Blazebridge customer" loading="eager">
+          <img src="{{ asset('images/tenants/blazebridge/hero-customer.jpg') }}" alt="A woman relaxing on her phone, shopping online" loading="eager">
         </picture>
       </div>
       <div class="glass" aria-hidden="true">
@@ -305,28 +307,28 @@ footer small{display:block;margin-top:24px;opacity:.6}
     <div class="head-row">
       <div class="reveal">
         <span class="kicker">What you can shop</span>
-        <h2 class="title">Anything the US<br><span class="accent">ships to us.</span></h2>
+        <h2 class="title">Anything the US<br><span class="accent">ships to us.</span> <span style="display:inline-block;background:var(--flag);color:var(--ink);font-weight:800;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:999px;vertical-align:middle">5 categories</span></h2>
       </div>
     </div>
     <div class="cats">
       <a class="tile big reveal" href="{{ route('register') }}">
-        <div class="img"></div>
+        <div class="img" style="background:linear-gradient(160deg,rgba(0,0,0,0),rgba(8,22,56,.45)), url('{{ asset('images/tenants/blazebridge/shop/fashion.webp') }}') center/cover"></div>
         <div class="info"><div><h3>Fashion and shoes</h3><small>Clothes for the whole family</small></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="#0B1A3A" stroke-width="2.4"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
       </a>
       <a class="tile reveal d1" href="{{ route('register') }}">
-        <div class="img"></div>
+        <div class="img" style="background:linear-gradient(160deg,rgba(0,0,0,0),rgba(8,22,56,.45)), url('{{ asset('images/tenants/blazebridge/shop/beauty.webp') }}') center/cover"></div>
         <div class="info"><div><h3>Beauty</h3><small>Skincare and makeup</small></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="#0B1A3A" stroke-width="2.4"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
       </a>
       <a class="tile reveal d2" href="{{ route('register') }}">
-        <div class="img"></div>
+        <div class="img" style="background:linear-gradient(160deg,rgba(0,0,0,0),rgba(8,22,56,.45)), url('{{ asset('images/tenants/blazebridge/shop/electronics.webp') }}') center/cover"></div>
         <div class="info"><div><h3>Electronics</h3><small>Phones and gadgets</small></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="#0B1A3A" stroke-width="2.4"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
       </a>
       <a class="tile reveal d1" href="{{ route('register') }}">
-        <div class="img"></div>
+        <div class="img" style="background:linear-gradient(160deg,rgba(0,0,0,0),rgba(8,22,56,.45)), url('{{ asset('images/tenants/blazebridge/shop/home.webp') }}') center/cover"></div>
         <div class="info"><div><h3>Home</h3><small>Decor and kitchen</small></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="#0B1A3A" stroke-width="2.4"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
       </a>
       <a class="tile reveal d2" href="{{ route('register') }}">
-        <div class="img"></div>
+        <div class="img" style="background:linear-gradient(160deg,rgba(0,0,0,0),rgba(8,22,56,.45)), url('{{ asset('images/tenants/blazebridge/shop/kids.webp') }}') center/cover"></div>
         <div class="info"><div><h3>Kids and family</h3><small>For the little ones</small></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="#0B1A3A" stroke-width="2.4"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
       </a>
     </div>
