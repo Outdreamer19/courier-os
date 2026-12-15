@@ -267,7 +267,7 @@ footer small{display:block;margin-top:24px;opacity:.6}
       <div class="frame">
         <picture>
           <source srcset="{{ asset('images/tenants/blazebridge/hero-customer.webp') }}" type="image/webp">
-          <img src="{{ asset('images/tenants/blazebridge/hero-customer.jpg') }}" alt="A woman shopping online with a laptop and credit card, surrounded by colourful shopping bags" loading="eager">
+          <img src="{{ asset('images/tenants/blazebridge/hero-customer.jpg') }}" alt="A happy couple laughing together on a couch, looking at a phone" loading="eager">
         </picture>
       </div>
       <div class="glass" aria-hidden="true">
