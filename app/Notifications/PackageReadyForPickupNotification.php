@@ -4,6 +4,7 @@ namespace App\Notifications;
 
 use App\Channels\WhatsApp\WhatsAppMessage;
 use App\Models\Package;
+use App\Notifications\Concerns\BrandsMailForTenant;
 use App\Support\Tenancy\TenantConfig;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -12,7 +13,7 @@ use Illuminate\Notifications\Notification;
 
 class PackageReadyForPickupNotification extends Notification implements ShouldQueue
 {
-    use Queueable;
+    use BrandsMailForTenant, Queueable;
 
     public function __construct(public Package $package) {}
 
@@ -43,7 +44,7 @@ class PackageReadyForPickupNotification extends Notification implements ShouldQu
             ? $tenant->url('/portal/packages/'.$this->package->id)
             : url('/portal/packages/'.$this->package->id);
 
-        return (new MailMessage)
+        $mail = (new MailMessage)
             ->subject("Package {$reference} is ready for pickup")
             ->greeting('Hello '.$notifiable->name.',')
             ->line("Great news — package **{$reference}** is ready for pickup.")
@@ -51,6 +52,8 @@ class PackageReadyForPickupNotification extends Notification implements ShouldQu
             ->line("Please bring a valid ID and your {$tenantName} customer reference.")
             ->action('View package details', $portalUrl)
             ->line("Thank you for shipping with {$tenantName}.");
+
+        return $this->brandMailMessage($mail, $tenant, $tenantConfig);
     }
 
     public function toWhatsApp(object $notifiable): WhatsAppMessage

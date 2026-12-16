@@ -5,6 +5,7 @@ namespace App\Notifications;
 use App\Channels\WhatsApp\WhatsAppMessage;
 use App\Enums\PreAlertStatus;
 use App\Models\PreAlert;
+use App\Notifications\Concerns\BrandsMailForTenant;
 use App\Support\Tenancy\TenantConfig;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -13,7 +14,7 @@ use Illuminate\Notifications\Notification;
 
 class PreAlertStatusChangedNotification extends Notification implements ShouldQueue
 {
-    use Queueable;
+    use BrandsMailForTenant, Queueable;
 
     public function __construct(
         public PreAlert $preAlert,
@@ -39,7 +40,8 @@ class PreAlertStatusChangedNotification extends Notification implements ShouldQu
     {
         $this->preAlert->loadMissing('tenant');
         $tenant = $this->preAlert->tenant;
-        $tenantName = $tenant?->name ?? app(TenantConfig::class)->name();
+        $tenantConfig = app(TenantConfig::class);
+        $tenantName = $tenant?->name ?? $tenantConfig->name();
         $portalUrl = $tenant
             ? $tenant->url('/portal/pre-alerts/'.$this->preAlert->id)
             : url('/portal/pre-alerts/'.$this->preAlert->id);
@@ -54,9 +56,10 @@ class PreAlertStatusChangedNotification extends Notification implements ShouldQu
             $mail->line('Previous status: '.$this->oldStatus->label());
         }
 
-        return $mail
-            ->action('View pre-alert', $portalUrl)
+        $mail->action('View pre-alert', $portalUrl)
             ->line('Thank you for shipping with '.$tenantName.'.');
+
+        return $this->brandMailMessage($mail, $tenant, $tenantConfig);
     }
 
     public function toWhatsApp(object $notifiable): WhatsAppMessage

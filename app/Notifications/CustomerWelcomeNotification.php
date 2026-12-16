@@ -3,6 +3,7 @@
 namespace App\Notifications;
 
 use App\Models\User;
+use App\Notifications\Concerns\BrandsMailForTenant;
 use App\Support\CustomerWarehouseAddress;
 use App\Support\Tenancy\TenantConfig;
 use Illuminate\Bus\Queueable;
@@ -12,7 +13,7 @@ use Illuminate\Notifications\Notification;
 
 class CustomerWelcomeNotification extends Notification implements ShouldQueue
 {
-    use Queueable;
+    use BrandsMailForTenant, Queueable;
 
     public function __construct(public User $user) {}
 
@@ -52,10 +53,11 @@ class CustomerWelcomeNotification extends Notification implements ShouldQueue
             }
         }
 
-        return $mail
-            ->line('Once you have a tracking number, submit a pre-alert from your dashboard so we know to expect your package.')
+        $mail->line('Once you have a tracking number, submit a pre-alert from your dashboard so we know to expect your package.')
             ->action('Go to your dashboard', $dashboardUrl)
             ->line("Need your shipping address again later? You'll always find it at ".$shippingAddressUrl)
             ->line("Thanks for shipping with {$tenantName}.");
+
+        return $this->brandMailMessage($mail, $tenant, $tenantConfig);
     }
 }

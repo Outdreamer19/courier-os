@@ -5,6 +5,7 @@ namespace App\Notifications;
 use App\Channels\WhatsApp\WhatsAppMessage;
 use App\Enums\PackageStatus;
 use App\Models\Package;
+use App\Notifications\Concerns\BrandsMailForTenant;
 use App\Support\Tenancy\TenantConfig;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -13,7 +14,7 @@ use Illuminate\Notifications\Notification;
 
 class PackageStatusChangedNotification extends Notification implements ShouldQueue
 {
-    use Queueable;
+    use BrandsMailForTenant, Queueable;
 
     public function __construct(
         public Package $package,
@@ -39,8 +40,9 @@ class PackageStatusChangedNotification extends Notification implements ShouldQue
     {
         $this->package->loadMissing('tenant');
         $tenant = $this->package->tenant;
+        $tenantConfig = app(TenantConfig::class);
         $reference = $this->package->package_reference;
-        $tenantName = $tenant?->name ?? app(TenantConfig::class)->name();
+        $tenantName = $tenant?->name ?? $tenantConfig->name();
         $portalUrl = $tenant
             ? $tenant->url('/portal/packages/'.$this->package->id)
             : url('/portal/packages/'.$this->package->id);
@@ -55,9 +57,10 @@ class PackageStatusChangedNotification extends Notification implements ShouldQue
             $mail->line('Previous status: '.$this->oldStatus->label());
         }
 
-        return $mail
-            ->action('View package', $portalUrl)
+        $mail->action('View package', $portalUrl)
             ->line('Thank you for shipping with '.$tenantName.'.');
+
+        return $this->brandMailMessage($mail, $tenant, $tenantConfig);
     }
 
     public function toWhatsApp(object $notifiable): WhatsAppMessage
